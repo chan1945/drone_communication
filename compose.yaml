@@ -1,0 +1,14 @@
+services:
+  communication:
+    container_name: drone-communication
+    build: .
+    image: drone-communication
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      MAVLINK_PORT: ${MAVLINK_PORT:-14550}
+    volumes:
+      - /dev:/host-dev:ro
+    device_cgroup_rules:
+      - "c 188:* rw"
+      - "c 166:* rw"
